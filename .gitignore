@@ -1,0 +1,20 @@
+# Chrome 扩展打包产物（.pem 是签名私钥，切勿提交）
+*.crx
+*.pem
+*.zip
+
+# 本地开发与测试临时文件
+_packtest*/
+_wtest/
+_swtest/
+_chromeprof/
+_chrome_out.log
+_wide.png
+/preview-ui.png
+
+# 依赖与编辑器
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

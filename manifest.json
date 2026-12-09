@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "车型雷达 — YouTube 汽车达人车辆识别",
+  "short_name": "车型雷达",
+  "version": "1.1.1",
+  "description": "打开任意 YouTube 汽车频道，自动识别达人拥有的车辆与做过的汽配内容，中文结构化呈现。",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "scripting", "tabs"],
+  "host_permissions": ["https://www.youtube.com/*", "https://i.ytimg.com/*"],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_title": "识别当前频道车辆",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png",
+      "256": "icons/icon256.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/panel.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["lib/yt.js", "content/collector.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "打开车型雷达侧边栏"
+    }
+  }
+}
