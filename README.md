@@ -1,4 +1,31 @@
-# Automotive Vehicle Finder
+# Automotive Vehicle Finder | 车型雷达
+
+**Free YouTube creator research Chrome extension for automotive influencer marketing.** Identify vehicles mentioned by YouTube creators, distinguish ownership from customer or review vehicles, and find related automotive parts and accessory videos with source evidence.
+
+[Download v1.1.1 (ZIP)](https://github.com/hannah0990kk-spec/youtube-vehicle-finder/releases/download/v1.1.1/youtube-vehicle-finder-v1.1.1.zip) · [Releases](https://github.com/hannah0990kk-spec/youtube-vehicle-finder/releases) · [Report an issue](https://github.com/hannah0990kk-spec/youtube-vehicle-finder/issues) · [中文介绍](#中文介绍)
+
+**Chrome 116+ · No API key setup · No account required · MIT-licensed code · Public beta**
+
+## English overview
+
+Built for automotive brands, aftermarket parts marketers and influencer outreach teams researching YouTube channels.
+
+- Detect the current YouTube channel automatically in a Chrome side panel.
+- Extract vehicle make, model, year, trim and engine when supported by textual evidence.
+- Distinguish owned vehicles, project cars, customer vehicles and vehicles featured in reviews.
+- Discover related automotive product videos across 21 categories, with links to the original videos.
+- Process analysis locally and cache results in IndexedDB; the extension requests public YouTube data. No external AI API is required for the main workflow.
+
+### Quick install
+
+1. [Download the ZIP](https://github.com/hannah0990kk-spec/youtube-vehicle-finder/releases/download/v1.1.1/youtube-vehicle-finder-v1.1.1.zip) and extract it.
+2. Open `chrome://extensions/` in Chrome and enable Developer mode.
+3. Click **Load unpacked** and select the folder that directly contains `manifest.json` (not its parent folder).
+4. Open a YouTube channel and click the extension icon.
+
+**Language:** The current extension interface and analysis output are in Chinese; vehicle names remain in English. This is a public beta, not a Chrome Web Store listing. The extension analyzes available textual evidence, not video images, and results may be incomplete or incorrect. Verify important findings against the original videos. YouTube page changes may affect collection.
+
+## 中文介绍
 
 > 面向海外汽车品牌红人营销人员的 Chrome 侧边栏插件。打开任意 YouTube 频道，自动识别「这个达人有哪些车」以及「他为这些车做过哪些汽配视频」，并以中文结构化呈现，每条结论都附真实视频证据。
 
@@ -25,12 +52,9 @@
 
 要求 **Chrome 116+**（Side Panel API）。
 
-1. 克隆或下载本仓库：
-   ```bash
-   git clone https://github.com/hannah0990kk-spec/youtube-vehicle-finder.git
-   ```
+1. [下载 v1.1.1 ZIP 安装包](https://github.com/hannah0990kk-spec/youtube-vehicle-finder/releases/download/v1.1.1/youtube-vehicle-finder-v1.1.1.zip) 并解压；开发者也可以克隆本仓库。
 2. 打开 `chrome://extensions/`，开启右上角 **开发者模式**。
-3. 点 **加载已解压的扩展程序**，选择仓库里包含 `manifest.json` 的这一层目录。
+3. 点 **加载已解压的扩展程序**，选择解压后直接包含 `manifest.json` 的这一层目录，不要选择其外层文件夹。
 4. 在 Chrome 右上角「拼图块 🧩」菜单里找到 **车型雷达**，点 📌 固定到工具栏。
 5. 打开任意 YouTube 频道页 → 点击图标（或按 `Alt + Shift + V`），右侧会滑出约 380px 宽的侧边栏并开始分析。
 
