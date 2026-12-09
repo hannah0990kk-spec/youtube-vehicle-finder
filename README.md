@@ -6,6 +6,14 @@
 
 **Chrome 116+ · No API key setup · No account required · MIT-licensed code · Public beta**
 
+## 🎬 Live Demo | 功能演示
+
+![Automotive Vehicle Finder — real YouTube channel walkthrough](docs/demo.gif)
+
+*Recorded walkthrough of v1.1.1: open a YouTube channel, launch the extension, browse detected vehicles and related product videos. Results are based on the videos successfully collected and require verification against original evidence.*
+
+真实操作录屏：打开 YouTube 频道 → 启动插件 → 查看车辆档案与相关汽配视频。识别结果以实际采集的视频为限，具体车辆及归属需结合原始证据核实。
+
 ## English overview
 
 Built for automotive brands, aftermarket parts marketers and influencer outreach teams researching YouTube channels.
