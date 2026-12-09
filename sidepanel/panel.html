@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automotive Vehicle Finder</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <!-- 顶部品牌栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-icon" src="../icons/icon128.png" alt="Automotive Vehicle Finder">
+      <div class="brand-text">
+        <h1>Automotive Vehicle Finder</h1>
+        <p>汽车达人车辆识别助手</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-refresh" class="icon-btn" title="刷新分析" aria-label="刷新分析">
+        <svg viewBox="0 0 24 24"><path d="M3.5 11a8.5 8.5 0 0 1 14.3-5.2L20.5 8"/><path d="M20.5 3.5V8H16"/><path d="M20.5 13a8.5 8.5 0 0 1-14.3 5.2L3.5 16"/><path d="M3.5 20.5V16H8"/></svg>
+      </button>
+      <button id="btn-settings" class="icon-btn" title="设置" aria-label="设置">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="progress-wrap" class="progress-wrap hidden">
+    <div class="progress-head"><span id="progress-text">准备中…</span><span id="progress-pct"></span></div>
+    <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+  </div>
+
+  <main id="main" class="main">
+    <!-- 空状态 -->
+    <section id="empty" class="empty-state">
+      <div class="empty-illustration">
+        <img src="../icons/icon128.png" alt="">
+      </div>
+      <h2 id="empty-title">正在识别当前频道…</h2>
+      <p id="empty-desc">打开任意 YouTube 汽车频道，点击插件图标即可自动分析，无需输入链接或填写 API Key。</p>
+      <div class="feature-list">
+        <div class="feature"><span class="feature-ico yt">▶</span><div><b>自动识别 YouTube 频道</b><small>打开频道即分析，切换频道自动更新</small></div></div>
+        <div class="feature"><span class="feature-ico car">◈</span><div><b>识别达人拥有哪些车</b><small>年份 / 品牌 / 车型 / 子型号 / 车辆关系</small></div></div>
+        <div class="feature"><span class="feature-ico gear">✳</span><div><b>提取汽配视频内容</b><small>灯光、改装、维修、测评等真实视频证据</small></div></div>
+        <div class="feature"><span class="feature-ico bolt">⚡</span><div><b>快速高效 · 中文呈现</b><small>自动采集 · 智能分析 · 本地缓存</small></div></div>
+      </div>
+    </section>
+
+    <!-- 分析结果 -->
+    <div id="content" class="content hidden">
+      <!-- 频道概览 -->
+      <section class="channel-card">
+        <img id="ch-avatar" class="ch-avatar" src="" alt="频道头像">
+        <div class="ch-info">
+          <h2 id="ch-name">—</h2>
+          <p id="ch-handle" class="ch-handle">—</p>
+          <div id="ch-tags" class="ch-tags"></div>
+        </div>
+        <div class="ch-status">
+          <span id="ch-badge" class="status-badge">等待分析</span>
+          <small id="ch-updated">—</small>
+        </div>
+      </section>
+
+      <section id="stats" class="stats-grid"></section>
+
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-tab="vehicles"><span class="tab-ico">◈</span>车辆档案</button>
+        <button class="tab" data-tab="parts"><span class="tab-ico">▶</span>汽配视频</button>
+        <button class="tab" data-tab="videos"><span class="tab-ico">▦</span>全部视频</button>
+        <button class="tab" data-tab="overview"><span class="tab-ico">▥</span>分析概览</button>
+      </nav>
+
+      <div id="tab-vehicles" class="tab-panel"></div>
+      <div id="tab-parts" class="tab-panel hidden"></div>
+      <div id="tab-videos" class="tab-panel hidden"></div>
+      <div id="tab-overview" class="tab-panel hidden"></div>
+
+      <footer class="foot-note">
+        结果基于公开页面数据 · 未确认字段不会自动补全 · 所有证据可跳转原视频核对
+      </footer>
+    </div>
+  </main>
+
+  <!-- 设置抽屉 -->
+  <div id="settings-mask" class="sheet-mask hidden"></div>
+  <aside id="settings-sheet" class="sheet hidden">
+    <div class="sheet-head"><h3>分析设置</h3><button id="btn-settings-close" class="icon-btn small" aria-label="关闭">✕</button></div>
+    <div class="sheet-body">
+      <label class="field"><span>最大分页页数 <small>控制历史视频回溯深度</small></span>
+        <input id="set-maxPages" type="number" min="1" max="80" step="1"></label>
+      <label class="field"><span>最多分析视频数</span>
+        <input id="set-maxVideos" type="number" min="30" max="2000" step="10"></label>
+      <label class="field"><span>补全描述的视频上限 <small>仅对疑似车辆/汽配视频抓取详情页</small></span>
+        <input id="set-enrichLimit" type="number" min="10" max="300" step="5"></label>
+      <label class="field"><span>抓取字幕的视频上限</span>
+        <input id="set-transcriptLimit" type="number" min="0" max="100" step="1"></label>
+      <label class="field"><span>缓存有效期（小时）</span>
+        <input id="set-cacheHours" type="number" min="1" max="168" step="1"></label>
+      <label class="switch-row"><span><b>抓取公开字幕</b><small>字幕不可用时如实标记</small></span>
+        <input id="set-useTranscript" type="checkbox"></label>
+      <label class="switch-row"><span><b>启用浏览器本地 AI</b><small>需 Chrome 138+ 且设备满足条件；首次启用会下载约 4GB 模型，默认关闭</small></span>
+        <input id="set-useLocalAI" type="checkbox"></label>
+      <div class="engine-note" id="engine-note">—</div>
+      <button id="btn-save-settings" class="btn primary">保存设置</button>
+      <button id="btn-clear-cache" class="btn ghost danger">清空本地缓存</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="panel.js"></script>
+</body>
+</html>
